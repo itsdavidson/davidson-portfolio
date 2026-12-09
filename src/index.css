@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@theme { --font-sans: Inter, system-ui, sans-serif; --font-display: "Space Grotesk", system-ui, sans-serif; }
+html { scroll-behavior: smooth; color-scheme: dark; }
+body { background:#05060f radial-gradient(#ffffff0a 1px, transparent 1px) 0 0/30px 30px; color:#d4d4d8; overflow-x:clip; font-family:var(--font-sans); }
+section[id] { scroll-margin-top: 80px; }
+.grad { background:linear-gradient(90deg,#a5b4fc,#22d3ee,#a5b4fc); background-size:200% auto; animation:shine 6s linear infinite; -webkit-background-clip:text; background-clip:text; color:transparent; }
+.glass { position:relative; background:linear-gradient(#0f0f1ae6,#0f0f1ae6) padding-box, linear-gradient(140deg,#6366f188,#ffffff12 45%,#22d3ee66) border-box; border:1px solid transparent; border-radius:1.5rem; box-shadow:0 20px 50px #0008; }
+.ring { position:relative; padding:3px; overflow:hidden; border-radius:42% 58% 38% 62% / 36% 34% 66% 64%; box-shadow:0 0 70px #7c3aed66; }
+.ring::before { content:""; position:absolute; inset:-50%; background:conic-gradient(#6366f1,#22d3ee,#a78bfa,transparent,#6366f1); animation:spin 7s linear infinite; }
+.ring > div { position:relative; overflow:hidden; border-radius:inherit; }
+.field { width:100%; min-width:0; background:#0c0c0e; border:1px solid #3f3f46; border-radius:.9rem; padding:.8rem 1rem; color:#fff; }
+a:focus-visible, button:focus-visible, .field:focus-visible, summary:focus-visible { outline:2px solid #22d3ee; outline-offset:3px; }
+@keyframes spin { to { transform:rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto } *, *::before { animation:none !important; transition:none !important } }
+
+.glass::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s; background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%), #6366f126, transparent 45%); }
+.glass:hover::after { opacity:1; }
+.marquee { animation:marq 40s linear infinite; }
+@keyframes marq { to { transform:translateX(-50%) } }
+@keyframes shine { to { background-position:200% center } }
